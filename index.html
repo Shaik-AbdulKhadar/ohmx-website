@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OhmX</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:'Inter';
+background:#050505;
+color:#fff;
+overflow-x:hidden;
+}
+
+/* Neural Background */
+#bg{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+/* Smooth scroll */
+html{
+scroll-behavior:smooth;
+scroll-snap-type:y proximity;
+}
+
+/* HERO */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+scroll-snap-align:start;
+}
+
+.logo{
+width:420px;
+max-width:90%;
+margin-bottom:10px;
+}
+
+.hero h1{
+color:#aaa;
+font-size:22px;
+line-height:1.3;
+margin-bottom:5px;
+}
+
+.hero h2{
+color:#666;
+font-size:13px;
+line-height:1.2;
+}
+
+/* APPLE SECTION */
+.apple-section{
+display:flex;
+min-height:150vh;
+padding:100px 80px;
+align-items:center;
+scroll-snap-align:start;
+}
+
+/* TEXT */
+.apple-text{
+flex:1;
+display:flex;
+flex-direction:column;
+gap:50px;   /* FIXED spacing */
+padding-right:40px;
+}
+
+/* IMAGE */
+.apple-image{
+flex:1;
+display:flex;
+justify-content:flex-end;
+align-items:center;
+position:sticky;
+top:25%;
+}
+
+/* IMAGE SIZE */
+.apple-img{
+width:75%;
+max-width:350px;
+transition:0.6s ease;
+filter:drop-shadow(0 0 15px rgba(127,92,255,0.2));
+}
+
+.apple-img.active{
+transform:scale(1.06);
+filter:drop-shadow(0 0 30px rgba(127,92,255,0.4));
+}
+
+/* TEXT BLOCK */
+.text-block{
+opacity:0;
+transform:translateY(30px);
+transition:0.5s;
+line-height:1.4;
+}
+
+.text-block.active{
+opacity:1;
+transform:translateY(0);
+}
+
+/* HEADING */
+.text-block h2{
+font-size:52px;
+font-family:'Space Grotesk';
+line-height:1.1;
+margin-bottom:5px;
+}
+
+/* PARAGRAPH */
+.text-block p{
+color:#aaa;
+line-height:1.4;
+}
+
+/* BUTTON */
+.btn{
+margin-top:10px;
+padding:10px 22px;
+border:1px solid #7f5cff;
+color:#7f5cff;
+background:none;
+cursor:pointer;
+}
+
+.btn:hover{
+background:#7f5cff;
+color:#000;
+}
+
+/* CAREERS */
+.section{
+padding:100px 80px;
+text-align:center;
+line-height:1.8;   /* increased spacing */
+}
+
+.section p{
+margin-top:10px;
+margin-bottom:20px;
+color:#aaa;
+}
+
+/* CONTACT */
+.contact{
+text-align:center;
+padding:80px;
+scroll-snap-align:start;
+}
+
+/* POPUP */
+.popup{
+position:fixed;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+display:none;
+justify-content:center;
+align-items:center;
+}
+
+.form-box{
+background:#111;
+padding:30px;
+border-radius:10px;
+}
+
+.form-box input{
+display:block;
+margin:10px 0;
+padding:10px;
+width:100%;
+background:#000;
+border:1px solid #333;
+color:#fff;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+.apple-section{
+flex-direction:column;
+padding:60px 20px;
+}
+
+.apple-image{
+justify-content:center;
+position:relative;
+top:0;
+margin-top:20px;
+}
+
+.apple-img{
+width:65%;
+}
+
+.text-block h2{
+font-size:32px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<!-- HERO -->
+<section class="hero">
+<img src="./logo.png" class="logo">
+<h1>Intelligent Hardware. Limitless Possibilities.</h1>
+<h2>FPGA • Embedded • PCB • AI</h2>
+</section>
+
+<!-- FPGA -->
+<section class="apple-section">
+<div class="apple-text">
+<div class="text-block"><h2>FPGA.</h2></div>
+<div class="text-block"><p>High-performance digital design and acceleration.</p></div>
+<div class="text-block"><p>Custom architectures and RISC-V processors.</p></div>
+<div class="text-block"><button class="btn">Explore FPGA</button></div>
+</div>
+<div class="apple-image">
+<img src="fpga.png" class="apple-img">
+</div>
+</section>
+
+<!-- EMBEDDED -->
+<section class="apple-section">
+<div class="apple-text">
+<div class="text-block"><h2>Embedded.</h2></div>
+<div class="text-block"><p>Real-time firmware and IoT systems.</p></div>
+<div class="text-block"><p>Efficient embedded architectures.</p></div>
+<div class="text-block"><button class="btn">Explore Embedded</button></div>
+</div>
+<div class="apple-image">
+<img src="embedded.png" class="apple-img">
+</div>
+</section>
+
+<!-- PCB -->
+<section class="apple-section">
+<div class="apple-text">
+<div class="text-block"><h2>PCB.</h2></div>
+<div class="text-block"><p>Multi-layer PCB design and routing.</p></div>
+<div class="text-block"><p>Signal integrity optimization.</p></div>
+<div class="text-block"><button class="btn">Explore PCB</button></div>
+</div>
+<div class="apple-image">
+<img src="pcb.png" class="apple-img">
+</div>
+</section>
+
+<!-- AI -->
+<section class="apple-section">
+<div class="apple-text">
+<div class="text-block"><h2>AI.</h2></div>
+<div class="text-block"><p>Edge AI and intelligent systems.</p></div>
+<div class="text-block"><p>Automation and real-time decisions.</p></div>
+<div class="text-block"><button class="btn">Explore AI</button></div>
+</div>
+<div class="apple-image">
+<img src="ai.png" class="apple-img">
+</div>
+</section>
+
+<!-- CAREERS -->
+<section class="section">
+<h2>Careers</h2>
+<p>Join us to build next-generation intelligent hardware systems.</p>
+<button class="btn" onclick="openForm()">Apply Now</button>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+<h2>Contact</h2>
+<p>Email: contact@ohmx.com</p>
+<p>Phone: +91 9381055748</p>
+</section>
+
+<!-- FORM -->
+<div class="popup" id="popup">
+<div class="form-box">
+<h3>Apply</h3>
+<input type="text" placeholder="Name">
+<input type="email" placeholder="Email">
+<input type="file">
+<button class="btn" onclick="closeForm()">Submit</button>
+</div>
+</div>
+
+<script>
+// Scroll animation
+const blocks=document.querySelectorAll(".text-block");
+const images=document.querySelectorAll(".apple-img");
+
+window.addEventListener("scroll",()=>{
+blocks.forEach(block=>{
+const rect=block.getBoundingClientRect();
+
+if(rect.top < window.innerHeight*0.7 && rect.bottom>100){
+block.classList.add("active");
+
+let section=block.closest(".apple-section");
+let img=section.querySelector(".apple-img");
+
+images.forEach(i=>i.classList.remove("active"));
+img.classList.add("active");
+
+}else{
+block.classList.remove("active");
+}
+});
+});
+
+// Popup
+function openForm(){document.getElementById("popup").style.display="flex";}
+function closeForm(){document.getElementById("popup").style.display="none";}
+
+// Neural Background
+const canvas=document.getElementById("bg");
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let nodes=[];
+for(let i=0;i<70;i++){
+nodes.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+vx:(Math.random()-0.5)*0.5,
+vy:(Math.random()-0.5)*0.5
+});
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+nodes.forEach(n=>{
+n.x+=n.vx;
+n.y+=n.vy;
+
+if(n.x<0||n.x>canvas.width)n.vx*=-1;
+if(n.y<0||n.y>canvas.height)n.vy*=-1;
+
+ctx.beginPath();
+ctx.arc(n.x,n.y,2,0,Math.PI*2);
+ctx.fillStyle="#7f5cff";
+ctx.fill();
+
+nodes.forEach(m=>{
+let dist=Math.hypot(n.x-m.x,n.y-m.y);
+if(dist<120){
+ctx.beginPath();
+ctx.moveTo(n.x,n.y);
+ctx.lineTo(m.x,m.y);
+ctx.strokeStyle="rgba(127,92,255,0.08)";
+ctx.stroke();
+}
+});
+});
+
+requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
